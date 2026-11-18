@@ -375,7 +375,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_source: 1
-  m_note: 1
+  m_note: 35
   m_velocity: 0
   m_duration: 0
   m_isWithPosition: 1
@@ -1308,7 +1308,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_source: 1
-  m_note: 7
+  m_note: 0
   m_velocity: 0
   m_duration: 0
   m_isWithPosition: 1
@@ -1316,7 +1316,7 @@ MonoBehaviour:
   m_listenerCenter: {fileID: 330585543}
   m_useListenerRotation: 1
   m_followWhilePlaying: 1
-  m_positionsPerSecond: 30
+  m_positionsPerSecond: 8.7
   m_bridgeIp: 192.168.0.219
   m_bridgePort: 8000
   m_logMessages: 0
