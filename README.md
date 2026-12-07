@@ -6,12 +6,50 @@ Componente Unity que toca uma nota no **REAPER** e (opcionalmente) posiciona o s
 Unity (AmbisonicNote) ──OSC/UDP──► ponte Python (Mac) ──► REAPER: MIDI (nota) + IEM StereoEncoder (posição)
 ```
 
-## Arquivos
+## Instalação em outro projeto Unity (via link do GitHub)
 
-| Arquivo | Onde colocar no projeto |
+O componente é distribuído como pacote do Unity Package Manager, na pasta [`Packages/com.akcit.ambisonic-osc`](Packages/com.akcit.ambisonic-osc).
+
+1. No Unity, abra **Window › Package Manager**.
+2. Clique em **+ › Install package from git URL...**
+3. Cole o link:
+
+```
+https://github.com/StefWolf/AmbisonicOSController.git?path=/Packages/com.akcit.ambisonic-osc
+```
+
+Ou adicione direto em `Packages/manifest.json` do outro projeto:
+
+```json
+"com.akcit.ambisonic-osc": "https://github.com/StefWolf/AmbisonicOSController.git?path=/Packages/com.akcit.ambisonic-osc"
+```
+
+Para fixar uma versão, acrescente uma tag no fim do link (ex.: `...ambisonic-osc#v1.0.0`).
+
+Requisitos: Unity 6 (6000.0+), **Git** e **Git LFS** instalados na máquina (o modelo e as texturas do sample estão em LFS: rode `git lfs install` uma vez).
+
+### Sample "Morcego"
+
+No Package Manager, selecione **Ambisonic OSC Controller › aba Samples › Morcego › Import**. Os arquivos são copiados para `Assets/Samples/Ambisonic OSC Controller/1.0.0/Morcego/`:
+
+| Pasta | Conteúdo |
 |---|---|
-| `AmbisonicNote.cs` | Qualquer pasta dentro de `Assets/` |
-| `AmbisonicNoteEditor.cs` | Uma pasta `Editor/` (ex.: `Assets/AmbisonicNote/Editor/`) |
+| `Prefabs/User.prefab` | Usuário-morcego com câmera (centro do ouvinte) |
+| `Models/` | `BatUserOSCFramework.fbx`, materiais e texturas do morcego |
+| `Materials/` | `Sound1..8.mat`, materiais das fontes sonoras |
+
+O sample usa **URP** (shader Lit e câmera URP). Em projetos com outro pipeline, os materiais aparecem rosa e precisam ser convertidos.
+
+> **Para quem mantém este repositório:** os originais ficam em `Assets/Prefabs`, `Assets/Models` e `Assets/Materials`; a cópia distribuída fica em `Packages/com.akcit.ambisonic-osc/Samples~/Morcego`. Ao alterar um original, copie-o de novo (com o `.meta`) para o sample. Não clique em *Import* do sample neste projeto (os GUIDs são os mesmos dos originais).
+
+## Arquivos do pacote
+
+| Arquivo | Função |
+|---|---|
+| `Runtime/AmbisonicNote.cs` | O componente (assembly `ImmersiveAudio.Osc`) |
+| `Editor/AmbisonicNoteEditor.cs` | Inspector visual (assembly `ImmersiveAudio.Osc.Editor`, só no Editor) |
+
+Se o projeto que usa o componente tiver seus próprios assembly definitions (`.asmdef`), adicione a referência a `ImmersiveAudio.Osc`.
 
 ## Como aplicar no cenário
 
