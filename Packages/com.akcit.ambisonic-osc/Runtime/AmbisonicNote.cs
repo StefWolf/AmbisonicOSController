@@ -12,7 +12,7 @@ using UnityEditor;
 namespace ImmersiveAudio.Osc
 {
     /// <summary>
-    /// Componente AUTOSSUFICIENTE de uma nota ambisonic. Coloque no objeto que é o foco do som
+    /// Componente de uma nota ambisonic. Coloque no objeto que é o foco do som
     /// e chame os métodos públicos a partir dos seus próprios scripts (colisão, gatilho, botão,
     /// UnityEvent, Timeline...). Não depende de nenhum outro script do projeto.
     ///

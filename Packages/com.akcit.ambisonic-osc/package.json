@@ -1,0 +1,25 @@
+{
+  "name": "com.akcit.ambisonic-osc",
+  "version": "1.0.0",
+  "displayName": "Ambisonic OSC Controller",
+  "description": "Componente AmbisonicNote: toca notas no REAPER e posiciona o som no espaço ambisonic (IEM StereoEncoder) via OSC/UDP, através da ponte Python.",
+  "unity": "6000.0",
+  "keywords": [
+    "ambisonic",
+    "osc",
+    "reaper",
+    "audio",
+    "vr"
+  ],
+  "author": {
+    "name": "Stefane de Assis Orichuela - AKCIT / UFRN"
+  },
+  "documentationUrl": "https://github.com/StefWolf/AmbisonicOSController#readme",
+  "samples": [
+    {
+      "displayName": "Morcego",
+      "description": "Prefab do usuário-morcego (modelo, texturas e materiais) e os materiais Sound1..8 das fontes sonoras. Requer URP (Universal Render Pipeline).",
+      "path": "Samples~/Morcego"
+    }
+  ]
+}

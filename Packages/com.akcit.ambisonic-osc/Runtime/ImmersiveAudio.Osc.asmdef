@@ -1,0 +1,14 @@
+{
+    "name": "ImmersiveAudio.Osc",
+    "rootNamespace": "ImmersiveAudio.Osc",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
