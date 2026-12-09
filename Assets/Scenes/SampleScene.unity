@@ -131,6 +131,9 @@ GameObject:
   - component: {fileID: 142350506}
   - component: {fileID: 142350505}
   - component: {fileID: 142350508}
+  - component: {fileID: 142350509}
+  - component: {fileID: 142350511}
+  - component: {fileID: 142350510}
   - component: {fileID: 142350504}
   m_Layer: 0
   m_Name: Sound6
@@ -253,6 +256,66 @@ MonoBehaviour:
   m_bridgeIp: 192.168.0.219
   m_bridgePort: 8000
   m_logMessages: 0
+--- !u!114 &142350509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 142350503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c248af586f172db4c8196b2f3c40fe42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  alvo: {fileID: 142350507}
+  centro: {fileID: 8386115585946896217}
+  centroFixo: {x: 0, y: 0, z: 0}
+  velocidade: 45
+  raio: 5
+  altura: 0
+--- !u!114 &142350510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 142350503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5823e0e439ff6d4e8e6ad01328cf19a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  note: {fileID: 142350508}
+--- !u!114 &142350511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 142350503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41325b7741e6c024abdefaa9b95f43a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  intervalo: 2
+  dispararAoIniciar: 1
+  aoDisparar:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 142350510}
+        m_TargetAssemblyTypeName: TestAmbisonicNote, Assembly-CSharp
+        m_MethodName: SendNoteWithPositionToREAPER
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &239952646
 GameObject:
   m_ObjectHideFlags: 0
@@ -264,6 +327,9 @@ GameObject:
   - component: {fileID: 239952650}
   - component: {fileID: 239952649}
   - component: {fileID: 239952651}
+  - component: {fileID: 239952653}
+  - component: {fileID: 239952654}
+  - component: {fileID: 239952652}
   - component: {fileID: 239952648}
   - component: {fileID: 239952647}
   m_Layer: 0
@@ -374,10 +440,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eca1b593b4014394f9cdba0038cccca4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_source: 1
-  m_note: 20
+  m_source: 3
+  m_note: 27
   m_velocity: 0
-  m_duration: 0.5
+  m_duration: 0
   m_isWithPosition: 1
   m_position: {fileID: 239952650}
   m_listenerCenter: {fileID: 330585543}
@@ -386,7 +452,67 @@ MonoBehaviour:
   m_positionsPerSecond: 60
   m_bridgeIp: 192.168.0.219
   m_bridgePort: 8000
-  m_logMessages: 0
+  m_logMessages: 1
+--- !u!114 &239952652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239952646}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c248af586f172db4c8196b2f3c40fe42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  alvo: {fileID: 239952650}
+  centro: {fileID: 8386115585946896217}
+  centroFixo: {x: 0, y: 0, z: 0}
+  velocidade: 45
+  raio: 5
+  altura: 0
+--- !u!114 &239952653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239952646}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41325b7741e6c024abdefaa9b95f43a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  intervalo: 10
+  dispararAoIniciar: 0
+  aoDisparar:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 239952654}
+        m_TargetAssemblyTypeName: TestAmbisonicNote, Assembly-CSharp
+        m_MethodName: SendNoteOffToREAPER
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &239952654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239952646}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5823e0e439ff6d4e8e6ad01328cf19a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  note: {fileID: 239952651}
 --- !u!1 &245606901
 GameObject:
   m_ObjectHideFlags: 0
@@ -399,6 +525,9 @@ GameObject:
   - component: {fileID: 245606904}
   - component: {fileID: 245606903}
   - component: {fileID: 245606906}
+  - component: {fileID: 245606907}
+  - component: {fileID: 245606909}
+  - component: {fileID: 245606908}
   - component: {fileID: 245606902}
   m_Layer: 0
   m_Name: Sound5
@@ -521,6 +650,66 @@ MonoBehaviour:
   m_bridgeIp: 192.168.0.219
   m_bridgePort: 8000
   m_logMessages: 0
+--- !u!114 &245606907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 245606901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c248af586f172db4c8196b2f3c40fe42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  alvo: {fileID: 245606905}
+  centro: {fileID: 8386115585946896217}
+  centroFixo: {x: 0, y: 0, z: 0}
+  velocidade: 45
+  raio: 5
+  altura: 0
+--- !u!114 &245606908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 245606901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5823e0e439ff6d4e8e6ad01328cf19a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  note: {fileID: 245606906}
+--- !u!114 &245606909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 245606901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41325b7741e6c024abdefaa9b95f43a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  intervalo: 2
+  dispararAoIniciar: 1
+  aoDisparar:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 245606908}
+        m_TargetAssemblyTypeName: TestAmbisonicNote, Assembly-CSharp
+        m_MethodName: SendNoteWithPositionToREAPER
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &330585543 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6812766806540888159, guid: 8115d2603bdbddc49b7c3f1677a15cbb, type: 3}
@@ -659,6 +848,9 @@ GameObject:
   - component: {fileID: 489852247}
   - component: {fileID: 489852246}
   - component: {fileID: 489852249}
+  - component: {fileID: 489852250}
+  - component: {fileID: 489852252}
+  - component: {fileID: 489852251}
   - component: {fileID: 489852245}
   m_Layer: 0
   m_Name: Sound2
@@ -780,7 +972,67 @@ MonoBehaviour:
   m_positionsPerSecond: 30
   m_bridgeIp: 192.168.0.219
   m_bridgePort: 8000
-  m_logMessages: 0
+  m_logMessages: 1
+--- !u!114 &489852250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489852244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c248af586f172db4c8196b2f3c40fe42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  alvo: {fileID: 489852248}
+  centro: {fileID: 8386115585946896217}
+  centroFixo: {x: 0, y: 0, z: 0}
+  velocidade: 45
+  raio: 5
+  altura: 0
+--- !u!114 &489852251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489852244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5823e0e439ff6d4e8e6ad01328cf19a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  note: {fileID: 489852249}
+--- !u!114 &489852252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489852244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41325b7741e6c024abdefaa9b95f43a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  intervalo: 2
+  dispararAoIniciar: 1
+  aoDisparar:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 489852251}
+        m_TargetAssemblyTypeName: TestAmbisonicNote, Assembly-CSharp
+        m_MethodName: SendNoteWithPositionToREAPER
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &586842069
 GameObject:
   m_ObjectHideFlags: 0
@@ -793,6 +1045,9 @@ GameObject:
   - component: {fileID: 586842072}
   - component: {fileID: 586842071}
   - component: {fileID: 586842074}
+  - component: {fileID: 586842075}
+  - component: {fileID: 586842077}
+  - component: {fileID: 586842076}
   - component: {fileID: 586842070}
   m_Layer: 0
   m_Name: Sound8
@@ -915,6 +1170,66 @@ MonoBehaviour:
   m_bridgeIp: 192.168.0.219
   m_bridgePort: 8000
   m_logMessages: 0
+--- !u!114 &586842075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 586842069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c248af586f172db4c8196b2f3c40fe42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  alvo: {fileID: 586842073}
+  centro: {fileID: 8386115585946896217}
+  centroFixo: {x: 0, y: 0, z: 0}
+  velocidade: 45
+  raio: 5
+  altura: 0
+--- !u!114 &586842076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 586842069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5823e0e439ff6d4e8e6ad01328cf19a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  note: {fileID: 0}
+--- !u!114 &586842077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 586842069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41325b7741e6c024abdefaa9b95f43a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  intervalo: 2
+  dispararAoIniciar: 1
+  aoDisparar:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 586842076}
+        m_TargetAssemblyTypeName: TestAmbisonicNote, Assembly-CSharp
+        m_MethodName: SendNoteWithPositionToREAPER
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &700000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -1066,6 +1381,9 @@ GameObject:
   - component: {fileID: 762640746}
   - component: {fileID: 762640745}
   - component: {fileID: 762640748}
+  - component: {fileID: 762640749}
+  - component: {fileID: 762640751}
+  - component: {fileID: 762640750}
   - component: {fileID: 762640744}
   m_Layer: 0
   m_Name: Sound7
@@ -1175,10 +1493,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eca1b593b4014394f9cdba0038cccca4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_source: 1
-  m_note: 0
+  m_source: 2
+  m_note: 81
   m_velocity: 0
-  m_duration: 0
+  m_duration: 3
   m_isWithPosition: 1
   m_position: {fileID: 762640747}
   m_listenerCenter: {fileID: 330585543}
@@ -1187,7 +1505,67 @@ MonoBehaviour:
   m_positionsPerSecond: 8.7
   m_bridgeIp: 192.168.0.219
   m_bridgePort: 8000
-  m_logMessages: 0
+  m_logMessages: 1
+--- !u!114 &762640749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762640743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c248af586f172db4c8196b2f3c40fe42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  alvo: {fileID: 762640747}
+  centro: {fileID: 8386115585946896217}
+  centroFixo: {x: 0, y: 0, z: 0}
+  velocidade: 45
+  raio: 5
+  altura: 0
+--- !u!114 &762640750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762640743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5823e0e439ff6d4e8e6ad01328cf19a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  note: {fileID: 762640748}
+--- !u!114 &762640751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762640743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41325b7741e6c024abdefaa9b95f43a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  intervalo: 3
+  dispararAoIniciar: 1
+  aoDisparar:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 762640750}
+        m_TargetAssemblyTypeName: TestAmbisonicNote, Assembly-CSharp
+        m_MethodName: SendNoteWithPositionToREAPER
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1249,6 +1627,9 @@ GameObject:
   - component: {fileID: 1969425026}
   - component: {fileID: 1969425025}
   - component: {fileID: 1969425028}
+  - component: {fileID: 1969425029}
+  - component: {fileID: 1969425031}
+  - component: {fileID: 1969425030}
   - component: {fileID: 1969425024}
   m_Layer: 0
   m_Name: Sound3
@@ -1371,6 +1752,66 @@ MonoBehaviour:
   m_bridgeIp: 192.168.0.219
   m_bridgePort: 8000
   m_logMessages: 0
+--- !u!114 &1969425029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1969425023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c248af586f172db4c8196b2f3c40fe42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  alvo: {fileID: 1969425027}
+  centro: {fileID: 8386115585946896217}
+  centroFixo: {x: 0, y: 0, z: 0}
+  velocidade: 45
+  raio: 5
+  altura: 0
+--- !u!114 &1969425030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1969425023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5823e0e439ff6d4e8e6ad01328cf19a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  note: {fileID: 1969425028}
+--- !u!114 &1969425031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1969425023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41325b7741e6c024abdefaa9b95f43a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  intervalo: 2
+  dispararAoIniciar: 1
+  aoDisparar:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1969425030}
+        m_TargetAssemblyTypeName: TestAmbisonicNote, Assembly-CSharp
+        m_MethodName: SendNoteWithPositionToREAPER
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2144758563
 GameObject:
   m_ObjectHideFlags: 0
@@ -1383,6 +1824,9 @@ GameObject:
   - component: {fileID: 2144758566}
   - component: {fileID: 2144758565}
   - component: {fileID: 2144758568}
+  - component: {fileID: 2144758569}
+  - component: {fileID: 2144758571}
+  - component: {fileID: 2144758570}
   - component: {fileID: 2144758564}
   m_Layer: 0
   m_Name: Sound4
@@ -1505,6 +1949,66 @@ MonoBehaviour:
   m_bridgeIp: 192.168.0.219
   m_bridgePort: 8000
   m_logMessages: 0
+--- !u!114 &2144758569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144758563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c248af586f172db4c8196b2f3c40fe42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  alvo: {fileID: 2144758567}
+  centro: {fileID: 8386115585946896217}
+  centroFixo: {x: 0, y: 0, z: 0}
+  velocidade: 45
+  raio: 5
+  altura: 0
+--- !u!114 &2144758570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144758563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5823e0e439ff6d4e8e6ad01328cf19a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  note: {fileID: 2144758568}
+--- !u!114 &2144758571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144758563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41325b7741e6c024abdefaa9b95f43a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  intervalo: 2
+  dispararAoIniciar: 1
+  aoDisparar:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2144758570}
+        m_TargetAssemblyTypeName: TestAmbisonicNote, Assembly-CSharp
+        m_MethodName: SendNoteWithPositionToREAPER
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &8386115585946896216
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1582,6 +2086,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8115d2603bdbddc49b7c3f1677a15cbb, type: 3}
+--- !u!4 &8386115585946896217 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4332751576207394753, guid: 8115d2603bdbddc49b7c3f1677a15cbb, type: 3}
+  m_PrefabInstance: {fileID: 8386115585946896216}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

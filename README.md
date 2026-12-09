@@ -30,7 +30,7 @@ Requisitos: Unity 6 (6000.0+), **Git** e **Git LFS** instalados na máquina (o m
 
 ### Sample "Morcego"
 
-No Package Manager, selecione **Ambisonic OSC Controller › aba Samples › Morcego › Import**. Os arquivos são copiados para `Assets/Samples/Ambisonic OSC Controller/1.0.0/Morcego/`:
+No Package Manager, selecione **Ambisonic OSC Controller › aba Samples › Morcego › Import**. Os arquivos são copiados para `Assets/Samples/Ambisonic OSC Controller/<versão>/Morcego/`:
 
 | Pasta | Conteúdo |
 |---|---|
@@ -40,7 +40,19 @@ No Package Manager, selecione **Ambisonic OSC Controller › aba Samples › Mor
 
 O sample usa **URP** (shader Lit e câmera URP). Em projetos com outro pipeline, os materiais aparecem rosa e precisam ser convertidos.
 
-> **Para quem mantém este repositório:** os originais ficam em `Assets/Prefabs`, `Assets/Models` e `Assets/Materials`; a cópia distribuída fica em `Packages/com.akcit.ambisonic-osc/Samples~/Morcego`. Ao alterar um original, copie-o de novo (com o `.meta`) para o sample. Não clique em *Import* do sample neste projeto (os GUIDs são os mesmos dos originais).
+### Sample "Cena Orbital"
+
+Cena pronta com 8 fontes sonoras (`Sound1..8`, cada uma com `AmbisonicNote`) orbitando o usuário-morcego e tocando notas no REAPER em intervalos. **Importe antes o sample "Morcego"**: a cena usa o prefab `User` e os materiais `Sound1..8` dele. Abra `Scenes/CenaOrbital.unity`.
+
+| Pasta | Conteúdo |
+|---|---|
+| `Scenes/CenaOrbital.unity` | A cena de exemplo |
+| `Scripts/Orbitar.cs` | Faz um objeto orbitar um centro (raio, altura e velocidade no Inspector) |
+| `Scripts/Temporizador.cs` | Dispara um `UnityEvent` a cada X segundos |
+| `Scripts/TestAmbisonicNote.cs` | Métodos públicos que chamam `SendNoteOn`, `SendNoteOff` e `SendNoteWithPosition` do `AmbisonicNote` |
+| `Settings/SampleSceneProfile.asset` | Volume profile (URP) da cena |
+
+> **Para quem mantém este repositório:** os originais ficam em `Assets/Prefabs`, `Assets/Models`, `Assets/Materials`, `Assets/Script`, `Assets/Scenes/SampleScene.unity` e `Assets/Settings/SampleSceneProfile.asset`; as cópias distribuídas ficam em `Packages/com.akcit.ambisonic-osc/Samples~/Morcego` e `Samples~/CenaOrbital`. Ao alterar um original, copie-o de novo (com o `.meta`) para o sample. Não clique em *Import* do sample neste projeto (os GUIDs são os mesmos dos originais).
 
 ## Arquivos do pacote
 
